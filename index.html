@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GUSCHI Tattoo – Windach | Marion Glas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Unna:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f7f3ee;
+    --paper: #f0ebe2;
+    --warm: #e8dfd3;
+    --mid: #c9b8a4;
+    --brown: #6b5040;
+    --dark: #2c1f14;
+    --ink: #1a1208;
+    --rose: #b5705a;
+    --rose-light: #d4957f;
+    --sage: #7a8c72;
+    --gold: #a8884a;
+    --white: #fdfaf6;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Grain texture */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--paper); }
+  ::-webkit-scrollbar-thumb { background: var(--rose); border-radius: 2px; }
+
+  /* ══════════════════════════════
+     NAV
+  ══════════════════════════════ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 4rem;
+    transition: all 0.4s ease;
+  }
+
+  nav.scrolled {
+    background: rgba(247,243,238,0.96);
+    backdrop-filter: blur(16px);
+    padding: 0.9rem 4rem;
+    box-shadow: 0 1px 0 rgba(107,80,64,0.1);
+  }
+
+  .nav-brand {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+  }
+
+  .nav-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--dark);
+    letter-spacing: 0.08em;
+    line-height: 1;
+  }
+
+  .nav-brand-sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    color: var(--rose);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    color: var(--brown);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    font-weight: 400;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--rose); }
+
+  .btn-nav {
+    background: var(--rose);
+    color: var(--white) !important;
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.8rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.03em !important;
+    transition: all 0.3s ease;
+  }
+
+  .btn-nav:hover { background: var(--rose-light) !important; transform: translateY(-1px); box-shadow: 0 4px 15px rgba(181,112,90,0.35); }
+
+  /* ══════════════════════════════
+     HERO – Split layout
+  ══════════════════════════════ */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    background: var(--dark);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 4rem;
+  }
+
+  .hero-left-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 70%, rgba(181,112,90,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 20%, rgba(122,140,114,0.08) 0%, transparent 50%);
+  }
+
+  /* Decorative botanical SVG */
+  .hero-botanical {
+    position: absolute;
+    bottom: -30px; right: -30px;
+    width: 280px;
+    opacity: 0.06;
+    transform: rotate(15deg);
+  }
+
+  .hero-left-content {
+    position: relative;
+    z-index: 2;
+    color: var(--cream);
+  }
+
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: slideRight 0.8s 0.3s ease forwards;
+  }
+
+  .eyebrow-line {
+    width: 30px; height: 1px;
+    background: var(--rose);
+  }
+
+  .eyebrow-text {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    color: var(--rose-light);
+    text-transform: uppercase;
+    font-weight: 300;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: slideRight 0.9s 0.5s ease forwards;
+  }
+
+  .hero-title .line-italic {
+    display: block;
+    font-style: italic;
+    color: var(--rose-light);
+    font-size: 0.65em;
+    font-weight: 400;
+    margin-top: 0.3rem;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: rgba(240,235,226,0.7);
+    line-height: 1.8;
+    font-weight: 300;
+    max-width: 360px;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: slideRight 0.9s 0.7s ease forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: slideRight 0.9s 0.9s ease forwards;
+  }
+
+  @keyframes slideRight {
+    from { opacity: 0; transform: translateX(-25px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .btn-rose {
+    background: var(--rose);
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    border: none;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-rose:hover { background: var(--rose-light); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(181,112,90,0.4); }
+
+  .btn-outline-light {
+    background: transparent;
+    color: var(--cream);
+    padding: 0.9rem 2rem;
+    border: 1px solid rgba(247,243,238,0.3);
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-outline-light:hover { border-color: rgba(247,243,238,0.7); background: rgba(247,243,238,0.05); }
+
+  .hero-right {
+    background: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 40%, rgba(168,136,74,0.06) 0%, transparent 60%);
+  }
+
+  .hero-card-stack {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    animation: fadeIn 1.2s 0.6s ease both;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .hero-main-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 60px rgba(44,31,20,0.12);
+    position: relative;
+    z-index: 2;
+  }
+
+  .hmc-tag {
+    display: inline-block;
+    background: rgba(181,112,90,0.1);
+    color: var(--rose);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+
+  .hmc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+  }
+
+  .hmc-title em { font-style: italic; color: var(--rose); }
+
+  .hmc-text {
+    font-size: 0.9rem;
+    color: var(--brown);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .hmc-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .hmc-detail {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.82rem;
+    color: var(--brown);
+  }
+
+  .hmc-detail-icon { font-size: 0.9rem; width: 20px; text-align: center; }
+
+  .hero-card-bg {
+    position: absolute;
+    top: 20px; left: 20px; right: -20px; bottom: -20px;
+    background: var(--warm);
+    border-radius: 16px;
+    z-index: 1;
+  }
+
+  /* ══════════════════════════════
+     MARQUEE STRIP
+  ══════════════════════════════ */
+  .marquee-strip {
+    background: var(--rose);
+    padding: 0.8rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-inner {
+    display: inline-flex;
+    gap: 3rem;
+    animation: marqueeScroll 20s linear infinite;
+  }
+
+  @keyframes marqueeScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .marquee-item {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: rgba(253,250,246,0.85);
+    letter-spacing: 0.05em;
+  }
+
+  .marquee-dot {
+    color: rgba(253,250,246,0.4);
+    font-size: 0.5rem;
+    vertical-align: middle;
+  }
+
+  /* ══════════════════════════════
+     ÜBER MICH – "About" 
+     (horizontal card layout)
+  ══════════════════════════════ */
+  #about {
+    background: var(--white);
+    padding: 7rem 4rem;
+  }
+
+  .about-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-portrait {
+    position: relative;
+  }
+
+  .portrait-frame {
+    background: var(--warm);
+    border-radius: 200px 200px 120px 120px;
+    aspect-ratio: 3/4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .portrait-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 3rem;
+  }
+
+  .portrait-monogram {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(107,80,64,0.12);
+    line-height: 1;
+    font-style: italic;
+  }
+
+  .portrait-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--rose);
+    letter-spacing: 0.1em;
+    text-align: center;
+  }
+
+  .portrait-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-align: center;
+  }
+
+  /* Floating badge */
+  .portrait-badge {
+    position: absolute;
+    bottom: 1.5rem;
+    right: -1.5rem;
+    background: var(--rose);
+    color: var(--white);
+    border-radius: 12px;
+    padding: 0.8rem 1.2rem;
+    box-shadow: 0 8px 24px rgba(181,112,90,0.3);
+    text-align: center;
+  }
+
+  .badge-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1;
+    display: block;
+  }
+
+  .badge-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  .about-text .label {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .label-line { width: 24px; height: 1px; background: var(--rose); }
+  .label-text { font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--rose); font-weight: 500; }
+
+  .about-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+  }
+
+  .about-text h2 em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .about-text p {
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--brown);
+    margin-bottom: 1.2rem;
+    font-weight: 300;
+  }
+
+  .about-values {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .value-item {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+  }
+
+  .value-icon { font-size: 1.3rem; margin-bottom: 0.4rem; }
+
+  .value-title {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 0.2rem;
+  }
+
+  .value-desc { font-size: 0.78rem; color: var(--mid); line-height: 1.5; }
+
+  /* ══════════════════════════════
+     LEISTUNGEN – Card grid
+  ══════════════════════════════ */
+  #services {
+    background: var(--cream);
+    padding: 7rem 4rem;
+  }
+
+  .section-intro {
+    max-width: 1100px;
+    margin: 0 auto 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .section-intro-left .label {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .section-intro-left h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.2;
+  }
+
+  .section-intro-left h2 em { font-style: italic; color: var(--rose); }
+
+  .section-intro-right {
+    max-width: 320px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--brown);
+    font-weight: 300;
+  }
+
+  .services-masonry {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 1.2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .srv {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+  }
+
+  .srv:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(44,31,20,0.08); }
+
+  .srv.featured {
+    background: var(--dark);
+    color: var(--cream);
+    grid-column: span 1;
+  }
+
+  .srv-accent {
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    border-radius: 0 16px 0 80px;
+    background: rgba(181,112,90,0.08);
+    transition: all 0.3s ease;
+  }
+
+  .srv:hover .srv-accent { width: 120px; height: 120px; }
+  .srv.featured .srv-accent { background: rgba(181,112,90,0.15); }
+
+  .srv-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .srv h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: inherit;
+  }
+
+  .srv p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--brown);
+    font-weight: 300;
+  }
+
+  .srv.featured p { color: rgba(240,235,226,0.65); }
+
+  .srv-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+  }
+
+  .srv.featured .srv-tag { color: var(--rose-light); }
+
+  /* ══════════════════════════════
+     GALERIE – Mosaic
+  ══════════════════════════════ */
+  #gallery {
+    background: var(--paper);
+    padding: 7rem 4rem;
+  }
+
+  .gallery-header {
+    max-width: 1100px;
+    margin: 0 auto 3rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .gallery-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.2;
+  }
+
+  .gallery-header h2 em { font-style: italic; color: var(--rose); }
+
+  .gallery-insta-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--rose);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: gap 0.3s;
+  }
+
+  .gallery-insta-link:hover { gap: 0.8rem; }
+
+  .gallery-mosaic {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 200px 200px;
+    gap: 8px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .gm-item {
+    background: var(--warm);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .gm-item:hover { transform: scale(0.98); }
+
+  .gm-item.tall { grid-row: span 2; border-radius: 12px; }
+  .gm-item.wide { grid-column: span 2; }
+
+  .gm-placeholder {
+    font-size: 2rem;
+    opacity: 0.15;
+    transition: all 0.3s ease;
+  }
+
+  .gm-item:hover .gm-placeholder { opacity: 0.25; transform: scale(1.1); }
+
+  .gm-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(44,31,20,0.75) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.2rem;
+    border-radius: 12px;
+  }
+
+  .gm-item:hover .gm-overlay { opacity: 1; }
+
+  .gm-label {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--cream);
+    letter-spacing: 0.05em;
+  }
+
+  .gallery-cta {
+    text-align: center;
+    margin-top: 2.5rem;
+  }
+
+  /* ══════════════════════════════
+     KONTAKT & KARTE (reversed: karte links, info rechts)
+  ══════════════════════════════ */
+  #contact {
+    background: var(--white);
+    padding: 0;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+  }
+
+  .contact-map {
+    position: relative;
+    overflow: hidden;
+    min-height: 500px;
+  }
+
+  .contact-map iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    filter: sepia(25%) contrast(1.05) brightness(0.95);
+    transition: filter 0.4s ease;
+    min-height: 500px;
+  }
+
+  .contact-map:hover iframe { filter: sepia(10%) contrast(1.02) brightness(1); }
+
+  .contact-info-panel {
+    padding: 5rem 4rem;
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .contact-info-panel .label {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-info-panel h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+
+  .contact-info-panel h2 em { font-style: italic; color: var(--rose); }
+
+  .contact-info-panel > p {
+    font-size: 0.95rem;
+    color: var(--brown);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .contact-blocks {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .cblock {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--white);
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+  }
+
+  .cblock:hover { background: var(--paper); transform: translateX(4px); }
+
+  .cblock-icon {
+    width: 40px; height: 40px;
+    background: rgba(181,112,90,0.12);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .cblock-info { flex: 1; }
+
+  .cblock-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+    display: block;
+    margin-bottom: 2px;
+    font-weight: 500;
+  }
+
+  .cblock-value {
+    font-size: 0.92rem;
+    color: var(--dark);
+    font-weight: 400;
+  }
+
+  /* ══════════════════════════════
+     ÖFFNUNGSZEITEN – Horizontal bar
+  ══════════════════════════════ */
+  #hours {
+    background: var(--dark);
+    padding: 4rem;
+  }
+
+  .hours-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+  }
+
+  .hours-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--cream);
+    min-width: 200px;
+  }
+
+  .hours-title em { font-style: italic; color: var(--rose-light); }
+
+  .hours-days {
+    display: flex;
+    gap: 0.8rem;
+    flex: 1;
+    flex-wrap: wrap;
+  }
+
+  .hour-pill {
+    background: rgba(247,243,238,0.06);
+    border: 1px solid rgba(247,243,238,0.1);
+    border-radius: 50px;
+    padding: 0.6rem 1.2rem;
+    text-align: center;
+    flex: 1;
+    min-width: 80px;
+    transition: all 0.3s ease;
+  }
+
+  .hour-pill.open { border-color: rgba(181,112,90,0.4); background: rgba(181,112,90,0.08); }
+  .hour-pill.today { border-color: var(--rose); background: rgba(181,112,90,0.18); }
+
+  .hp-day {
+    font-size: 0.58rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .hp-time {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.8rem;
+    color: var(--cream);
+    font-style: italic;
+  }
+
+  .hp-closed {
+    font-size: 0.7rem;
+    color: rgba(201,184,164,0.4);
+  }
+
+  .hour-pill.today .hp-day { color: var(--rose-light); }
+
+  /* ══════════════════════════════
+     INSTAGRAM SECTION
+  ══════════════════════════════ */
+  #instagram {
+    background: var(--paper);
+    padding: 6rem 4rem;
+    text-align: center;
+  }
+
+  #instagram h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 0.5rem;
+  }
+
+  #instagram h2 em { font-style: italic; color: var(--rose); }
+
+  #instagram > p {
+    font-size: 0.95rem;
+    color: var(--brown);
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .insta-row {
+    display: flex;
+    gap: 6px;
+    max-width: 1000px;
+    margin: 0 auto 2.5rem;
+    justify-content: center;
+  }
+
+  .insta-tile {
+    flex: 1;
+    aspect-ratio: 1;
+    background: var(--warm);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    opacity: 0.4;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .insta-tile:hover { opacity: 0.7; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(44,31,20,0.1); }
+
+  .insta-tile::after {
+    content: '📸';
+    position: absolute;
+    font-size: 1rem;
+    bottom: 0.5rem;
+    right: 0.5rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .insta-tile:hover::after { opacity: 1; }
+
+  .insta-follow-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: white;
+    padding: 0.9rem 2.2rem;
+    border-radius: 50px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(220,39,67,0.3);
+  }
+
+  .insta-follow-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(220,39,67,0.4); }
+
+  /* ══════════════════════════════
+     FOOTER
+  ══════════════════════════════ */
+  footer {
+    background: var(--ink);
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--cream);
+    font-style: italic;
+  }
+
+  .footer-nav {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-nav a {
+    color: var(--mid);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: color 0.3s;
+  }
+
+  .footer-nav a:hover { color: var(--rose-light); }
+
+  .footer-copy {
+    font-size: 0.72rem;
+    color: rgba(201,184,164,0.5);
+    letter-spacing: 0.05em;
+  }
+
+  /* ══════════════════════════════
+     BOOKING POPUP
+  ══════════════════════════════ */
+  .popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(26,18,8,0.7);
+    backdrop-filter: blur(10px);
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    padding: 1rem;
+  }
+
+  .popup-overlay.active { opacity: 1; pointer-events: all; }
+
+  .popup {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 2.5rem;
+    max-width: 500px;
+    width: 100%;
+    position: relative;
+    transform: translateY(30px) scale(0.97);
+    transition: all 0.4s cubic-bezier(0.22,1,0.36,1);
+    box-shadow: 0 30px 80px rgba(26,18,8,0.25);
+  }
+
+  .popup-overlay.active .popup { transform: translateY(0) scale(1); }
+
+  .popup-close {
+    position: absolute;
+    top: 1.2rem; right: 1.2rem;
+    background: var(--cream);
+    border: none;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: var(--brown);
+    transition: all 0.3s;
+  }
+
+  .popup-close:hover { background: var(--rose); color: white; }
+
+  .popup-header { margin-bottom: 1.8rem; }
+
+  .popup-tag {
+    display: inline-block;
+    background: rgba(181,112,90,0.1);
+    color: var(--rose);
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    border-radius: 50px;
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+  }
+
+  .popup h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.2;
+  }
+
+  .popup h2 em { font-style: italic; color: var(--rose); }
+
+  .popup-sub {
+    font-size: 0.88rem;
+    color: var(--brown);
+    margin-top: 0.3rem;
+    font-weight: 300;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+
+  .form-group { margin-bottom: 0.9rem; }
+
+  .form-label {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brown);
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+  }
+
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    background: var(--cream);
+    border: 1.5px solid var(--warm);
+    border-radius: 10px;
+    color: var(--dark);
+    padding: 0.7rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.3s;
+    outline: none;
+    appearance: none;
+  }
+
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--rose-light); }
+
+  .form-textarea { resize: vertical; min-height: 80px; }
+  .form-select option { background: var(--white); }
+
+  .btn-book {
+    width: 100%;
+    background: var(--rose);
+    color: var(--white);
+    border: none;
+    padding: 0.95rem;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1.2rem;
+    letter-spacing: 0.03em;
+  }
+
+  .btn-book:hover { background: var(--rose-light); box-shadow: 0 6px 20px rgba(181,112,90,0.35); }
+
+  .popup-note {
+    text-align: center;
+    margin-top: 0.8rem;
+    font-size: 0.72rem;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+
+  .popup-note a { color: var(--rose); text-decoration: none; }
+
+  /* FAB */
+  .fab {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    background: var(--rose);
+    color: white;
+    border: none;
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+    z-index: 800;
+    box-shadow: 0 4px 20px rgba(181,112,90,0.45);
+    transition: all 0.3s ease;
+    display: flex; align-items: center; justify-content: center;
+    animation: fabPop 3s ease-in-out infinite;
+  }
+
+  .fab:hover { background: var(--rose-light); transform: scale(1.1); }
+
+  @keyframes fabPop {
+    0%,100% { box-shadow: 0 4px 20px rgba(181,112,90,0.45); }
+    50% { box-shadow: 0 4px 30px rgba(181,112,90,0.7); }
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 2rem; left: 2rem;
+    background: var(--white);
+    border-radius: 12px;
+    border-left: 4px solid var(--rose);
+    padding: 1rem 1.5rem;
+    font-size: 0.82rem;
+    color: var(--dark);
+    z-index: 9999;
+    transform: translateX(-200%);
+    transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+    box-shadow: 0 8px 24px rgba(44,31,20,0.12);
+    max-width: 300px;
+  }
+
+  .toast.show { transform: translateX(0); }
+  .toast-title { color: var(--rose); font-weight: 500; margin-bottom: 0.2rem; }
+
+  /* REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: all 0.7s cubic-bezier(0.22,1,0.36,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .delay-1 { transition-delay: 0.1s; }
+  .delay-2 { transition-delay: 0.2s; }
+  .delay-3 { transition-delay: 0.3s; }
+  .delay-4 { transition-delay: 0.4s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { min-height: 100vh; }
+    #about { padding: 5rem 1.5rem; }
+    .about-container { grid-template-columns: 1fr; gap: 3rem; }
+    #services { padding: 5rem 1.5rem; }
+    .section-intro { flex-direction: column; }
+    .services-masonry { grid-template-columns: 1fr; }
+    #gallery { padding: 5rem 1.5rem; }
+    .gallery-mosaic { grid-template-columns: repeat(2,1fr); grid-template-rows: repeat(4, 180px); }
+    .gm-item.tall { grid-row: span 2; }
+    .gm-item.wide { grid-column: auto; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-map { min-height: 300px; }
+    .contact-map iframe { min-height: 300px; }
+    #hours { padding: 3rem 1.5rem; }
+    .hours-container { flex-direction: column; gap: 2rem; }
+    #instagram { padding: 4rem 1.5rem; }
+    footer { flex-direction: column; text-align: center; padding: 2rem 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .insta-row { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .about-values { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-brand">
+    <span class="nav-brand-name">GUSCHI</span>
+    <span class="nav-brand-sub">Tattoo Studio · Windach</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Über mich</a></li>
+    <li><a href="#services">Leistungen</a></li>
+    <li><a href="#gallery">Galerie</a></li>
+    <li><a href="#contact">Kontakt</a></li>
+    <li><a href="#instagram">Instagram</a></li>
+    <li><a href="#" class="btn-nav" onclick="openBooking();return false;">Termin anfragen</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <!-- LEFT: dark, bold -->
+  <div class="hero-left">
+    <div class="hero-left-bg"></div>
+    <!-- Botanical decoration -->
+    <svg class="hero-botanical" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <path d="M100 280 C100 280 60 220 55 160 C50 100 80 60 100 20" stroke="white" stroke-width="2"/>
+      <path d="M100 180 C100 180 60 160 40 130 C25 105 30 80 45 70" stroke="white" stroke-width="1.5"/>
+      <path d="M100 200 C100 200 140 175 160 145 C175 118 168 92 152 84" stroke="white" stroke-width="1.5"/>
+      <path d="M100 140 C100 140 70 120 55 95" stroke="white" stroke-width="1"/>
+      <path d="M100 150 C100 150 128 130 140 108" stroke="white" stroke-width="1"/>
+      <ellipse cx="45" cy="68" rx="12" ry="18" stroke="white" stroke-width="1" transform="rotate(-30 45 68)"/>
+      <ellipse cx="155" cy="82" rx="12" ry="18" stroke="white" stroke-width="1" transform="rotate(25 155 82)"/>
+      <ellipse cx="38" cy="128" rx="10" ry="15" stroke="white" stroke-width="1" transform="rotate(-45 38 128)"/>
+      <ellipse cx="162" cy="143" rx="10" ry="15" stroke="white" stroke-width="1" transform="rotate(40 162 143)"/>
+    </svg>
+
+    <div class="hero-left-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span class="eyebrow-text">Tattoo Studio · Windach · Bayern</span>
+      </div>
+
+      <h1 class="hero-title">
+        Dein Tattoo.<br>
+        <span class="line-italic">Deine Geschichte.</span>
+      </h1>
+
+      <p class="hero-desc">
+        Ich bin Marion — bei GUSCHI Tattoo in Windach entstehen individuelle Kunstwerke, die zu dir passen. Mit viel Gefühl, Präzision und Leidenschaft für jedes Detail.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn-rose" onclick="openBooking()">Termin anfragen</button>
+        <a href="#gallery" class="btn-outline-light">Meine Arbeiten</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: light, card -->
+  <div class="hero-right">
+    <div class="hero-right-bg"></div>
+    <div class="hero-card-stack">
+      <div class="hero-card-bg"></div>
+      <div class="hero-main-card">
+        <span class="hmc-tag">✦ Studio Info</span>
+        <h3 class="hmc-title">Herzlich Willkommen<br>bei <em>GUSCHI Tattoo</em></h3>
+        <p class="hmc-text">
+          Professionelle Tätowierungen in einer entspannten, persönlichen Atmosphäre — direkt in Windach am Ammersee.
+        </p>
+        <div class="hmc-details">
+          <div class="hmc-detail">
+            <span class="hmc-detail-icon">📍</span>
+            <span>Windacher Höhe 4, 86949 Windach</span>
+          </div>
+          <div class="hmc-detail">
+            <span class="hmc-detail-icon">📞</span>
+            <span>01525 3726978</span>
+          </div>
+          <div class="hmc-detail">
+            <span class="hmc-detail-icon">📸</span>
+            <span>@guschi_tattoo</span>
+          </div>
+          <div class="hmc-detail">
+            <span class="hmc-detail-icon">✉️</span>
+            <span>Nur nach Terminvereinbarung</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MARQUEE ══ -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">Custom Tattoos</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Black & Grey</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Farbige Tattoos</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Cover-Ups</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Persönliche Beratung</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Windach · Bayern</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Marion Glas</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Individuelle Designs</span><span class="marquee-dot">✦</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Custom Tattoos</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Black & Grey</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Farbige Tattoos</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Cover-Ups</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Persönliche Beratung</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Windach · Bayern</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Marion Glas</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">Individuelle Designs</span><span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- ══ ÜBER MICH ══ -->
+<section id="about">
+  <div class="about-container">
+    <div class="about-portrait reveal">
+      <div class="portrait-frame">
+        <div class="portrait-inner">
+          <div class="portrait-monogram">MG</div>
+          <p class="portrait-name">Marion Glas</p>
+          <p class="portrait-tag">Tattoo Artist · Windach</p>
+        </div>
+      </div>
+      <div class="portrait-badge">
+        <span class="badge-num">❤</span>
+        <span class="badge-label">mit Herz & Seele</span>
+      </div>
+    </div>
+
+    <div class="about-text reveal delay-2">
+      <div class="label">
+        <span class="label-line"></span>
+        <span class="label-text">Über mich</span>
+      </div>
+      <h2>Kunst, die unter<br>die Haut geht — <em>wörtlich.</em></h2>
+      <p>
+        Ich bin Marion Glas, und mein Studio GUSCHI Tattoo ist mehr als ein Arbeitsplatz — es ist ein Ort, an dem deine Ideen zu dauerhafter Kunst werden. In meinem Studio in Windach empfange ich jeden Kunden persönlich und nehme mir die Zeit, die es braucht.
+      </p>
+      <p>
+        Jedes Tattoo erzählt eine Geschichte. Ob es ein zartes Fineline-Design ist oder ein kräftiges traditionelles Motiv — ich begleite dich vom ersten Gespräch über die Skizze bis zum fertigen Tattoo und darüber hinaus.
+      </p>
+
+      <div class="about-values">
+        <div class="value-item reveal delay-1">
+          <div class="value-icon">🌿</div>
+          <div class="value-title">Hygiene & Sicherheit</div>
+          <div class="value-desc">Höchste Standards, sterile Materialien, zertifizierte Farben</div>
+        </div>
+        <div class="value-item reveal delay-2">
+          <div class="value-icon">💬</div>
+          <div class="value-title">Persönliche Beratung</div>
+          <div class="value-desc">Ich nehme mir Zeit für dich — vor, während und nach dem Termin</div>
+        </div>
+        <div class="value-item reveal delay-3">
+          <div class="value-icon">✏️</div>
+          <div class="value-title">Individuelle Designs</div>
+          <div class="value-desc">Kein Tattoo ist wie das andere — alles wird auf dich abgestimmt</div>
+        </div>
+        <div class="value-item reveal delay-4">
+          <div class="value-icon">📍</div>
+          <div class="value-title">Nah bei dir</div>
+          <div class="value-desc">Windach — mitten in Bayern, nah am Ammersee</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LEISTUNGEN ══ -->
+<section id="services">
+  <div class="section-intro reveal">
+    <div class="section-intro-left">
+      <div class="label">
+        <span class="label-line"></span>
+        <span class="label-text">Was ich anbiete</span>
+      </div>
+      <h2>Meine <em>Leistungen</em></h2>
+    </div>
+    <div class="section-intro-right">
+      Von der ersten Idee bis zum fertigen Meisterwerk. Ich biete dir ein vollständiges Spektrum an Tattoo-Stilen und stehe dir bei jedem Schritt zur Seite.
+    </div>
+  </div>
+
+  <div class="services-masonry">
+    <div class="srv reveal delay-1">
+      <div class="srv-accent"></div>
+      <span class="srv-icon">✏️</span>
+      <h3>Custom Design</h3>
+      <p>Dein Wunsch, meine Kunst. Gemeinsam entwickeln wir ein einzigartiges Design, das perfekt zu dir passt — von der ersten Skizze bis zum fertigen Tattoo.</p>
+      <span class="srv-tag">→ Am beliebtesten</span>
+    </div>
+
+    <div class="srv featured reveal delay-2">
+      <div class="srv-accent"></div>
+      <span class="srv-icon">🖤</span>
+      <h3>Black & Grey</h3>
+      <p>Zeitlose Eleganz in Schwarz und Grau. Realistische Portraits, botanische Motive und fein ausgearbeitete Details für Tattoos, die eine Lebenszeit lang beeindrucken.</p>
+      <span class="srv-tag">→ Spezialisierung</span>
+    </div>
+
+    <div class="srv reveal delay-3">
+      <div class="srv-accent"></div>
+      <span class="srv-icon">🌸</span>
+      <h3>Fineline Tattoos</h3>
+      <p>Feine Linien, zarte Details. Für Menschen, die subtile Eleganz schätzen — perfekt für kleine Motive und botanische Designs.</p>
+      <span class="srv-tag">→ Sehr gefragt</span>
+    </div>
+
+    <div class="srv reveal delay-1">
+      <div class="srv-accent"></div>
+      <span class="srv-icon">🎨</span>
+      <h3>Farbige Tattoos</h3>
+      <p>Lebendige Farben, die begeistern. Von sanften Aquarelleffekten bis zu kräftigen traditionellen Motiven — ich bringe Farbe in dein Leben.</p>
+    </div>
+
+    <div class="srv reveal delay-2">
+      <div class="srv-accent"></div>
+      <span class="srv-icon">🔄</span>
+      <h3>Cover-Ups & Touch-Ups</h3>
+      <p>Alte Tattoos neu interpretieren oder auffrischen. Mit kreativer Planung werden ungewollte Tattoos zu neuen Kunstwerken verwandelt.</p>
+    </div>
+
+    <div class="srv reveal delay-3">
+      <div class="srv-accent"></div>
+      <span class="srv-icon">💌</span>
+      <h3>Gratis Erstberatung</h3>
+      <p>Bevor der erste Stich gesetzt wird, besprechen wir gemeinsam deine Ideen. Kostenlos, unverbindlich und in entspannter Atmosphäre.</p>
+      <span class="srv-tag">→ Jetzt anfragen</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GALERIE ══ -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <div>
+      <div class="label" style="display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;">
+        <span class="label-line"></span>
+        <span class="label-text">Meine Arbeiten</span>
+      </div>
+      <h2>Eine kleine <em>Auswahl</em></h2>
+    </div>
+    <a href="https://www.instagram.com/guschi_tattoo/" target="_blank" class="gallery-insta-link">
+      Alle Arbeiten auf Instagram →
+    </a>
+  </div>
+
+  <div class="gallery-mosaic">
+    <div class="gm-item tall reveal">
+      <span class="gm-placeholder">🌿</span>
+      <div class="gm-overlay"><span class="gm-label">Botanik · Fineline</span></div>
+    </div>
+    <div class="gm-item reveal delay-1">
+      <span class="gm-placeholder">🖤</span>
+      <div class="gm-overlay"><span class="gm-label">Black & Grey</span></div>
+    </div>
+    <div class="gm-item wide reveal delay-2">
+      <span class="gm-placeholder">🌸</span>
+      <div class="gm-overlay"><span class="gm-label">Custom · Farbe</span></div>
+    </div>
+    <div class="gm-item reveal delay-3">
+      <span class="gm-placeholder">✨</span>
+      <div class="gm-overlay"><span class="gm-label">Fineline · Zart</span></div>
+    </div>
+    <div class="gm-item reveal delay-1">
+      <span class="gm-placeholder">🦋</span>
+      <div class="gm-overlay"><span class="gm-label">Natur · Realismus</span></div>
+    </div>
+    <div class="gm-item reveal delay-2">
+      <span class="gm-placeholder">🌙</span>
+      <div class="gm-overlay"><span class="gm-label">Minimal · Elegant</span></div>
+    </div>
+    <div class="gm-item reveal delay-3">
+      <span class="gm-placeholder">🌺</span>
+      <div class="gm-overlay"><span class="gm-label">Blumen · Aquarell</span></div>
+    </div>
+  </div>
+
+  <div class="gallery-cta reveal">
+    <a href="https://www.instagram.com/guschi_tattoo/" target="_blank" class="btn-rose" style="text-decoration:none;display:inline-block;">
+      📸 Mehr auf @guschi_tattoo
+    </a>
+  </div>
+</section>
+
+<!-- ══ ÖFFNUNGSZEITEN ══ -->
+<div id="hours">
+  <div class="hours-container">
+    <div class="hours-title">Wann bin ich <em>für dich da?</em></div>
+    <div class="hours-days">
+      <div class="hour-pill">
+        <span class="hp-day">Mo</span>
+        <span class="hp-closed">–</span>
+      </div>
+      <div class="hour-pill open">
+        <span class="hp-day">Di</span>
+        <span class="hp-time">nach Termin</span>
+      </div>
+      <div class="hour-pill open">
+        <span class="hp-day">Mi</span>
+        <span class="hp-time">nach Termin</span>
+      </div>
+      <div class="hour-pill open">
+        <span class="hp-day">Do</span>
+        <span class="hp-time">nach Termin</span>
+      </div>
+      <div class="hour-pill open today" id="friday-pill">
+        <span class="hp-day">Fr</span>
+        <span class="hp-time">nach Termin</span>
+      </div>
+      <div class="hour-pill open">
+        <span class="hp-day">Sa</span>
+        <span class="hp-time">nach Termin</span>
+      </div>
+      <div class="hour-pill">
+        <span class="hp-day">So</span>
+        <span class="hp-closed">–</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ KONTAKT & KARTE ══ -->
+<section id="contact">
+  <div class="contact-grid">
+    <!-- Map on the LEFT -->
+    <div class="contact-map">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2668!2d11.062!3d48.065!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sWindacher+H%C3%B6he+4%2C+86949+Windach!5e0!3m2!1sde!2sde!4v1700000000000!5m2!1sde!2sde&q=Windacher+Höhe+4,+86949+Windach,+Bayern"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="GUSCHI Tattoo Windach Standort">
+      </iframe>
+    </div>
+
+    <!-- Info on the RIGHT -->
+    <div class="contact-info-panel reveal">
+      <div class="label">
+        <span class="label-line"></span>
+        <span class="label-text">So erreichst du mich</span>
+      </div>
+      <h2>Komm vorbei oder<br>schreib mir <em>einfach.</em></h2>
+      <p>Termine bitte telefonisch oder per WhatsApp vereinbaren. Ich freue mich auf deine Nachricht!</p>
+
+      <div class="contact-blocks">
+        <a href="tel:+4915253726978" class="cblock">
+          <div class="cblock-icon">📞</div>
+          <div class="cblock-info">
+            <span class="cblock-label">Telefon & WhatsApp</span>
+            <span class="cblock-value">01525 3726978</span>
+          </div>
+          <span style="color:var(--rose)">→</span>
+        </a>
+
+        <div class="cblock">
+          <div class="cblock-icon">📍</div>
+          <div class="cblock-info">
+            <span class="cblock-label">Adresse</span>
+            <span class="cblock-value">Windacher Höhe 4<br>86949 Windach, Bayern</span>
+          </div>
+        </div>
+
+        <a href="https://www.instagram.com/guschi_tattoo/" target="_blank" class="cblock">
+          <div class="cblock-icon">📸</div>
+          <div class="cblock-info">
+            <span class="cblock-label">Instagram</span>
+            <span class="cblock-value">@guschi_tattoo</span>
+          </div>
+          <span style="color:var(--rose)">→</span>
+        </a>
+      </div>
+
+      <button class="btn-rose" onclick="openBooking()" style="width:100%;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.9rem;font-weight:500;padding:0.95rem;border-radius:50px;letter-spacing:0.03em;">
+        ✦ Termin jetzt anfragen
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ INSTAGRAM ══ -->
+<section id="instagram">
+  <div class="label reveal" style="display:flex;align-items:center;justify-content:center;gap:0.8rem;margin-bottom:1rem;">
+    <span class="label-line"></span>
+    <span class="label-text">Social Media</span>
+    <span class="label-line"></span>
+  </div>
+  <h2 class="reveal">Folg mir auf <em>Instagram</em></h2>
+  <p class="reveal">Neue Arbeiten, Behind-the-Scenes & mehr — täglich frisch</p>
+
+  <div class="insta-row reveal">
+    <div class="insta-tile" onclick="window.open('https://instagram.com/guschi_tattoo','_blank')">🌿</div>
+    <div class="insta-tile" onclick="window.open('https://instagram.com/guschi_tattoo','_blank')">🖤</div>
+    <div class="insta-tile" onclick="window.open('https://instagram.com/guschi_tattoo','_blank')">🌸</div>
+    <div class="insta-tile" onclick="window.open('https://instagram.com/guschi_tattoo','_blank')">✨</div>
+    <div class="insta-tile" onclick="window.open('https://instagram.com/guschi_tattoo','_blank')">🦋</div>
+    <div class="insta-tile" onclick="window.open('https://instagram.com/guschi_tattoo','_blank')">🌺</div>
+  </div>
+
+  <a href="https://www.instagram.com/guschi_tattoo/" target="_blank" class="insta-follow-btn">
+    <span>📸</span>
+    <span>@guschi_tattoo folgen</span>
+  </a>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-brand">GUSCHI Tattoo</div>
+  <ul class="footer-nav">
+    <li><a href="#about">Über mich</a></li>
+    <li><a href="#services">Leistungen</a></li>
+    <li><a href="#gallery">Galerie</a></li>
+    <li><a href="#contact">Kontakt</a></li>
+    <li><a href="https://www.instagram.com/guschi_tattoo/" target="_blank">Instagram</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 GUSCHI Tattoo · Marion Glas · Windacher Höhe 4 · 86949 Windach</p>
+</footer>
+
+<!-- ══ FAB ══ -->
+<button class="fab" onclick="openBooking()" title="Termin anfragen">🗓️</button>
+
+<!-- ══ BOOKING POPUP ══ -->
+<div class="popup-overlay" id="bookingOverlay" onclick="closeOnOverlay(event)">
+  <div class="popup" id="bookingPopup">
+    <button class="popup-close" onclick="closeBooking()">✕</button>
+
+    <div class="popup-header">
+      <span class="popup-tag">✦ Terminanfrage</span>
+      <h2>Dein Termin bei<br><em>GUSCHI Tattoo</em></h2>
+      <p class="popup-sub">Marion meldet sich so schnell wie möglich bei dir!</p>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Vorname *</label>
+        <input type="text" class="form-input" placeholder="Maria" id="f-first">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Nachname</label>
+        <input type="text" class="form-input" placeholder="Muster" id="f-last">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Telefon / WhatsApp *</label>
+      <input type="tel" class="form-input" placeholder="01525 3726978" id="f-phone">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Art des Tattoos</label>
+      <select class="form-select" id="f-type">
+        <option value="">Bitte wählen...</option>
+        <option>Custom Design</option>
+        <option>Black & Grey</option>
+        <option>Fineline Tattoo</option>
+        <option>Farbiges Tattoo</option>
+        <option>Cover-Up</option>
+        <option>Touch-Up / Auffrischung</option>
+        <option>Erstberatung (kostenlos)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Deine Idee</label>
+      <textarea class="form-textarea" placeholder="Beschreib kurz dein Wunsch-Tattoo, Motiv, Körperstelle und ungefähre Größe..." id="f-idea"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Wunschtermin (ungefähr)</label>
+      <input type="date" class="form-input" id="f-date">
+    </div>
+
+    <button class="btn-book" onclick="submitBooking()">✦ Anfrage absenden</button>
+
+    <p class="popup-note">
+      * Pflichtfelder · Du kannst auch direkt anrufen:<br>
+      <a href="tel:+4915253726978">01525 3726978</a> · Alle Infos auf <a href="https://instagram.com/guschi_tattoo" target="_blank">Instagram</a>
+    </p>
+  </div>
+</div>
+
+<!-- ══ TOAST ══ -->
+<div class="toast" id="toast">
+  <div class="toast-title">Anfrage gesendet ✓</div>
+  <div>Marion meldet sich bald bei dir. Freue dich auf dein neues Tattoo!</div>
+</div>
+
+<script>
+  // NAV SCROLL
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // REVEAL ON SCROLL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // HIGHLIGHT TODAY'S HOUR PILL
+  const dayNames = ['So','Mo','Di','Mi','Do','Fr','Sa'];
+  const todayStr = dayNames[new Date().getDay()];
+  document.querySelectorAll('.hp-day').forEach(el => {
+    if (el.textContent.trim() === todayStr) {
+      el.closest('.hour-pill')?.classList.add('today');
+    }
+  });
+
+  // BOOKING POPUP
+  function openBooking() {
+    document.getElementById('bookingOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeBooking() {
+    document.getElementById('bookingOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function closeOnOverlay(e) {
+    if (e.target === document.getElementById('bookingOverlay')) closeBooking();
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBooking(); });
+
+  function submitBooking() {
+    const first = document.getElementById('f-first').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    if (!first || !phone) {
+      alert('Bitte füll mindestens deinen Vornamen und deine Telefonnummer aus.');
+      return;
+    }
+    closeBooking();
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4500);
+    ['f-first','f-last','f-phone','f-type','f-idea','f-date'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+  }
+
+  // SMOOTH NAV
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>
